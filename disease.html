@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Disease Details</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 3px 8px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #1b5e20;
+            margin-bottom: 10px;
+        }
+
+        p {
+            line-height: 1.6;
+            font-size: 17px;
+        }
+
+        .not-found {
+            color: red;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="details-box"></div>
+
+<script>
+
+    const params = new URLSearchParams(window.location.search);
+    const diseaseName = params.get("name")?.toLowerCase();
+
+    const detailsBox = document.getElementById("details-box");
+
+    const TP53_DETAILS = `
+    <h1>TP53 (Tumor Protein P53)</h1>
+    <hr/>
+
+    <p><strong>Gene Name:</strong> TP53 (Tumor Protein 53)</p>
+    <p><strong>Protein:</strong> p53 (also called "Guardian of the Genome")</p>
+    <p><strong>Chromosome Location:</strong> 17p13.1</p>
+    <p><strong>Organism:</strong> Human</p>
+    <p><strong>Gene Type:</strong> Tumor Suppressor Gene</p>
+    <p><strong>Protein Location:</strong> Nucleus, Cytoplasm (stress-dependent)</p>
+
+    <p><strong>Function of TP53:</strong><br>
+        • Regulates cell cycle arrest (G1/S and G2/M checkpoints)<br>
+        • Controls apoptosis (programmed cell death)<br>
+        • Maintains genomic integrity<br>
+        • DNA damage recognition & repair activation<br>
+        • Prevents tumor formation by inhibiting abnormal proliferation<br>
+        • Regulates senescence, metabolism, autophagy, and immune response
+    </p>
+
+    <h3>🔥 Diseases Associated with TP53 Mutations</h3>
+    <p><strong>Primary Disease:</strong> Li-Fraumeni Syndrome (LFS)</p>
+    <p><strong>Cancers Highly Linked to TP53 Mutations:</strong><br>
+        • Breast cancer<br>
+        • Lung cancer<br>
+        • Ovarian cancer<br>
+        • Colorectal cancer<br>
+        • Liver cancer<br>
+        • Brain tumors (glioblastoma, medulloblastoma)<br>
+        • Soft-tissue sarcoma<br>
+        • Osteosarcoma<br>
+        • Adrenocortical carcinoma<br>
+        • Leukemia & Lymphoma
+    </p>
+
+    <h3>🔬 Mutation Types</h3>
+    <p><strong>Common Mutations:</strong><br>
+        • Missense mutations in DNA-binding domain (most common)<br>
+        • Nonsense mutations (truncation)<br>
+        • Frameshift mutations<br>
+        • Deletions in exon 5–8 (hotspot region)<br>
+        • Dominant negative mutations (inactive p53 blocks normal p53)
+    </p>
+
+    <p><strong>Impact of Mutations:</strong><br>
+        • Loss of tumor suppressor activity<br>
+        • Cells escape apoptosis<br>
+        • Uncontrolled cell growth<br>
+        • Accumulation of DNA damage<br>
+        • High genomic instability<br>
+        • Early-onset cancers (in hereditary TP53 mutations)
+    </p>
+
+    <h3>📌 Cellular Pathways Involving TP53</h3>
+    <p><strong>Major Pathways:</strong><br>
+        • p53 Signaling Pathway<br>
+        • DNA Damage Response Pathway (ATM/ATR activation)<br>
+        • Apoptosis Pathway (BAX, PUMA, NOXA)<br>
+        • Cell Cycle Arrest Pathway (p21, CDK inhibitors)<br>
+        • Senescence Pathway<br>
+        • Autophagy Regulation (DRAM1)<br>
+        • MDM2-p53 Feedback Loop (self-regulation)<br>
+        • Oxidative Stress Response Pathway
+    </p>
+
+    <h3>🧬 p53 Activation Triggers</h3>
+    <p><strong>Activated by:</strong><br>
+        • DNA double-strand breaks<br>
+        • Hypoxia<br>
+        • Oncogene activation (RAS, MYC)<br>
+        • UV radiation<br>
+        • Chemical carcinogens<br>
+        • Telomere shortening<br>
+        • Ribosomal stress
+    </p>
+
+    <h3>🧪 Diagnostic Uses</h3>
+    <p><strong>Used in Diagnostics for:</strong><br>
+        • Identifying Li-Fraumeni Syndrome<br>
+        • Predicting cancer prognosis<br>
+        • Detecting somatic TP53 mutations in tumors<br>
+        • Biomarker for therapy response<br>
+    </p>
+
+    <h3>💊 Therapeutic Applications</h3>
+    <p><strong>Targeted Approaches Under Research:</strong><br>
+        • p53 gene therapy (restoring TP53 function)<br>
+        • MDM2 inhibitors (Nutlin-3, Idasanutlin)<br>
+        • p53 reactivating drugs (APR-246 / Eprenetapopt)<br>
+        • CRISPR-based repair of TP53 mutations<br>
+        • Immune checkpoint therapies influenced by p53 signaling
+    </p>
+
+    <h3>🧫 Expression & Tissue Distribution</h3>
+    <p><strong>Expression:</strong> Expressed in almost all human tissues</p>
+    <p><strong>Highest Expression:</strong> Spleen, bone marrow, thymus (rapidly dividing cells)</p>
+
+    <h3>📚 Research Links</h3>
+    <p><strong>NCBI Gene:</strong> 
+        <a href="https://www.ncbi.nlm.nih.gov/gene/7157" target="_blank">TP53 – NCBI</a>
+    </p>
+    <p><strong>UniProt:</strong> 
+        <a href="https://www.uniprot.org/uniprot/P04637" target="_blank">p53 – UniProt</a>
+    </p>
+
+    <h3>📝 Summary</h3>
+    <p>
+        TP53 is one of the most important tumor suppressor genes in the human genome. 
+        It prevents cancer by regulating apoptosis, DNA repair, and cell cycle arrest. 
+        Mutations in TP53 are found in over 50% of all human cancers and are associated 
+        with highly aggressive tumor growth. In hereditary cases, TP53 mutations cause 
+        Li-Fraumeni Syndrome, a condition marked by early-onset, multiple primary cancers. 
+        p53 remains one of the most studied targets for cancer therapy and precision medicine.
+    </p>
+`;
+
+    const BREAST_CANCER_DETAILS = `
+    <h1>Breast Cancer Type I</h1>
+    <hr/>
+
+    <p><strong>Disease Type:</strong> Breast Carcinoma (Malignant)</p>
+    <p><strong>Primary Organs Affected:</strong> Breast tissue, ducts, lobules</p>
+    <p><strong>Common Forms:</strong> 
+        - Ductal Carcinoma In Situ (DCIS),
+        - Invasive Ductal Carcinoma (IDC),
+        - Invasive Lobular Carcinoma (ILC),
+        - Triple Negative Breast Cancer (TNBC).
+    </p>
+
+    <p><strong>Major Risk Genes:</strong> BRCA1, BRCA2, TP53, PTEN, PIK3CA, HER2 (ERBB2), CHEK2.</p>
+
+    <p><strong>Chromosomal Locations:</strong><br>
+        • <strong>BRCA1:</strong> 17q21<br>
+        • <strong>BRCA2:</strong> 13q12.3<br>
+        • <strong>HER2/ERBB2:</strong> 17q12<br>
+        • <strong>TP53:</strong> 17p13.1
+    </p>
+
+    <p><strong>Key Biomarkers:</strong> 
+        ER (Estrogen Receptor),
+        PR (Progesterone Receptor),
+        HER2/Neu,
+        Ki-67 proliferation index.
+    </p>
+
+    <p><strong>Genetic Mutations Common in Breast Cancer:</strong><br>
+        • BRCA1/BRCA2 loss-of-function mutations<br>
+        • HER2 gene amplification<br>
+        • PIK3CA activating mutations<br>
+        • TP53 mutations (seen in 20–35% of breast cancers)<br>
+        • PTEN deletion<br>
+        • CHEK2 1100delC mutation
+    </p>
+
+    <p><strong>Symptoms:</strong> Lump in breast, nipple discharge, pain, swelling, skin dimpling, changes in breast shape.</p>
+
+    <p><strong>Pathways Involved:</strong><br>
+        • <strong>DNA Damage Response Pathway</strong> (BRCA1, TP53)<br>
+        • <strong>HER2 Signaling Pathway</strong> (cell growth & proliferation)<br>
+        • <strong>PI3K/AKT/mTOR Pathway</strong><br>
+        • <strong>Estrogen Receptor (ER) Pathway</strong> — hormonal regulation<br>
+        • <strong>Apoptosis Pathway</strong> — p53-dependent cell death<br>
+        • <strong>Cell Cycle Control Pathway</strong> (CDK4/6, Cyclin D1)
+    </p>
+
+    <p><strong>Causes & Risk Factors:</strong><br>
+        • Family history & inherited BRCA1/2 mutations<br>
+        • Prolonged estrogen exposure<br>
+        • Obesity, radiation, alcohol, lifestyle factors<br>
+        • Age > 40 years<br>
+        • Genetic instability due to TP53 or BRCA1 loss
+    </p>
+
+    <p><strong>Treatment Options:</strong><br>
+        • <strong>Surgery:</strong> Lumpectomy, mastectomy<br>
+        • <strong>Hormonal Therapy:</strong> Tamoxifen, Letrozole (ER+ cancers)<br>
+        • <strong>Targeted Therapy:</strong> Trastuzumab, Pertuzumab (HER2+ cancers)<br>
+        • <strong>CDK4/6 Inhibitors:</strong> Palbociclib, Ribociclib<br>
+        • <strong>PARP Inhibitors:</strong> Olaparib (BRCA1/2 mutation carriers)<br>
+        • <strong>Chemotherapy:</strong> Anthracyclines, Taxanes<br>
+        • <strong>Immunotherapy:</strong> Pembrolizumab (TNBC)
+    </p>
+
+    <p><strong>Prognosis:</strong> Depends on type, stage, receptor status, and genetic mutations.</p>
+
+    <p><strong>NCBI Resources:</strong><br>
+        • <a href="https://www.ncbi.nlm.nih.gov/gene/672" target="_blank">BRCA1 Gene</a><br>
+        • <a href="https://www.ncbi.nlm.nih.gov/gene/675" target="_blank">BRCA2 Gene</a><br>
+        • <a href="https://www.ncbi.nlm.nih.gov/gene/2064" target="_blank">HER2 Gene</a><br>
+        • <a href="https://www.ncbi.nlm.nih.gov/gene/7157" target="_blank">TP53 Gene</a>
+    </p>
+
+    <p><strong>Summary:</strong><br>
+        Breast cancer develops due to genetic mutations that alter cell growth, DNA repair, and survival. The most common drivers include BRCA1/BRCA2 loss, TP53 malfunction, and HER2 amplification. Understanding genetic markers and pathways allows better diagnosis, targeted therapy, and personalized treatment.
+    </p>
+`;
+
+const BREAST_CANCER_TYPE2_DETAILS = `
+    <h1>Breast Cancer – Type 2 (Stage II)</h1>
+    <hr/>
+
+    <p><strong>Category:</strong> Stage II Breast Carcinoma</p>
+    <p><strong>Stage Range:</strong> Stage IIA & Stage IIB</p>
+
+    <p><strong>Description:</strong> 
+        Stage II breast cancer is an early-stage yet invasive form where cancer cells have grown beyond the original tumor site and may involve nearby lymph nodes, but it has not spread to distant organs. Tumor size is typically between 2–5 cm, and lymph node involvement varies depending on whether it is Stage IIA or IIB.
+    </p>
+
+    <p><strong>Classification:</strong><br>
+        • <strong>Stage IIA:</strong> Tumor < 2 cm with cancer in 1–3 axillary lymph nodes OR tumor 2–5 cm with no lymph node spread.<br>
+        • <strong>Stage IIB:</strong> Tumor 2–5 cm with spread to 1–3 lymph nodes OR tumor > 5 cm without nodal involvement.
+    </p>
+
+    <p><strong>Common Histological Types:</strong><br>
+        • Invasive Ductal Carcinoma (IDC)  
+        • Invasive Lobular Carcinoma (ILC)  
+        • Mixed carcinoma  
+        • Mucinous carcinoma  
+        • Medullary carcinoma  
+    </p>
+
+    <p><strong>Receptor Status (Important for Treatment):</strong><br>
+        • ER (Estrogen Receptor) positive or negative  
+        • PR (Progesterone Receptor) positive or negative  
+        • HER2 status (HER2+ or HER2−)  
+        • Triple Negative (ER−/PR−/HER2−) – more aggressive  
+    </p>
+
+    <p><strong>Genetic Mutations & Molecular Drivers:</strong><br>
+        • BRCA1/BRCA2 inherited mutations  
+        • TP53 loss or mutation  
+        • PIK3CA activating mutations  
+        • HER2/ERBB2 gene amplification  
+        • AKT1 & PTEN alterations  
+        • CHEK2 1100delC mutation  
+    </p>
+
+    <p><strong>Pathological Features:</strong><br>
+        • Tumor spreads locally to breast tissue  
+        • May involve sentinel or axillary lymph nodes  
+        • Increased proliferation index (Ki-67)  
+        • Possible lymphovascular invasion (LVI)  
+    </p>
+
+    <p><strong>Pathways Significantly Involved:</strong><br>
+        • <strong>HER2 Signaling Pathway</strong> – rapid cell growth in HER2+ tumors<br>
+        • <strong>PI3K/AKT/mTOR Pathway</strong> – survival & proliferation<br>
+        • <strong>Estrogen Receptor Pathway</strong> – hormone-dependent growth<br>
+        • <strong>DNA Repair Pathway</strong> – BRCA1/2-mediated repair defects<br>
+        • <strong>p53 Tumor Suppression Pathway</strong> – apoptosis control<br>
+        • <strong>Cell Cycle Regulation</strong> – CDK4/6 activation  
+    </p>
+
+    <p><strong>Signs & Symptoms:</strong><br>
+        • A noticeable lump or thickening in the breast  
+        • Changes in breast size or shape  
+        • Nipple inversion, discharge, or redness  
+        • Swelling in part or entire breast  
+        • Pain in breast or underarm region  
+        • Swollen lymph nodes (axillary/supraclavicular)  
+    </p>
+
+    <p><strong>Diagnostic Tools:</strong><br>
+        • Mammography  
+        • Ultrasound  
+        • MRI  
+        • Biopsy (core needle, FNA, surgical)  
+        • Immunohistochemistry (ER, PR, HER2 testing)  
+        • Genetic testing (BRCA1/2, TP53)  
+    </p>
+
+    <p><strong>Treatment Strategy for Stage II Breast Cancer:</strong><br>
+        <strong>1. Surgery:</strong><br>
+        • Lumpectomy (breast-conserving surgery)<br>
+        • Mastectomy (if tumor large or multiple sites)<br>
+        • Sentinel lymph node biopsy  
+        
+        <br><strong>2. Radiation Therapy:</strong><br>
+        • Mandatory after lumpectomy<br>
+        • Considered after mastectomy if nodes positive  
+
+        <br><strong>3. Systemic Therapy (based on receptor status):</strong><br>
+        • <strong>Hormonal Therapy:</strong> Tamoxifen, Letrozole, Anastrozole (for ER+/PR+ cancers)<br>
+        • <strong>Targeted Therapy:</strong>  
+            – Trastuzumab (Herceptin), Pertuzumab (HER2+ tumors)  
+            – CDK4/6 inhibitors: Palbociclib, Abemaciclib (for HR+ cancers)  
+            – PARP inhibitors: Olaparib (BRCA1/2 mutation carriers)  
+
+        <br><strong>4. Chemotherapy:</strong><br>
+        • Anthracyclines (Doxorubicin)  
+        • Taxanes (Paclitaxel)  
+        • Cyclophosphamide combinations (AC-T regimen)  
+
+        <br><strong>5. Immunotherapy:</strong><br>
+        • Pembrolizumab (for PD-L1+ Triple Negative Breast Cancer)  
+    </p>
+
+    <p><strong>Prognosis:</strong><br>
+        • Good survival if treated early (5-year survival: 85–93%).<br>
+        • Dependent on receptor status, grade, and lymph node involvement.<br>
+        • HER2+ and TNBC types require more aggressive treatment.  
+    </p>
+
+    <p><strong>NCBI Gene Links (Related to Stage II Breast Cancer):</strong><br>
+        • <a href="https://www.ncbi.nlm.nih.gov/gene/672" target="_blank">BRCA1 Gene</a><br>
+        • <a href="https://www.ncbi.nlm.nih.gov/gene/675" target="_blank">BRCA2 Gene</a><br>
+        • <a href="https://www.ncbi.nlm.nih.gov/gene/2064" target="_blank">HER2 / ERBB2 Gene</a><br>
+        • <a href="https://www.ncbi.nlm.nih.gov/gene/7157" target="_blank">TP53 Gene</a>
+    </p>
+
+    <p><strong>Summary:</strong><br>
+        Breast Cancer Type 2 (Stage II) is still a treatable stage where the tumor may have grown but has not metastasized to distant organs. Treatment depends strongly on hormone receptor and HER2 status. Advances in targeted therapy, hormonal therapy, immunotherapy, and PARP inhibitors significantly improve outcomes. Early detection and genetic screening play vital roles in management and prognosis.
+    </p>
+`;
+
+const PTEN_DETAILS = `
+    <h1>PTEN (Phosphatase and Tensin Homolog)</h1>
+    <hr/>
+
+    <p><strong>Gene Name:</strong> PTEN</p>
+    <p><strong>Full Name:</strong> Phosphatase and Tensin Homolog Deleted on Chromosome 10</p>
+    <p><strong>Chromosome Location:</strong> 10q23.31</p>
+    <p><strong>Organism:</strong> Human</p>
+    <p><strong>Gene Type:</strong> Tumor Suppressor Gene</p>
+    <p><strong>Protein Location:</strong> Cytoplasm, Nucleus, Cell membrane (dynamic)</p>
+
+    <h3>🧬 Function of PTEN</h3>
+    <p><strong>Key Cellular Functions:</strong><br>
+        • Dephosphorylates PIP3 → PIP2 (main function)<br>
+        • Negatively regulates the PI3K/AKT signaling pathway<br>
+        • Prevents excessive cell growth & survival<br>
+        • Regulates metabolism, cell motility, and autophagy<br>
+        • Maintains chromosomal stability<br>
+        • Controls immune response signaling<br>
+        • Prevents tumor development by inhibiting uncontrolled proliferation
+    </p>
+
+    <h3>🔥 Diseases & Conditions Associated with PTEN Mutations</h3>
+    <p><strong>Major Disease:</strong> PTEN Hamartoma Tumor Syndrome (PHTS)</p>
+
+    <p><strong>Conditions under PHTS:</strong><br>
+        • Cowden Syndrome<br>
+        • Bannayan–Riley–Ruvalcaba Syndrome<br>
+        • Proteus Syndrome (in some cases)<br>
+        • PTEN-Related Autism Spectrum Disorder<br>
+    </p>
+
+    <p><strong>Cancers Linked to PTEN Loss:</strong><br>
+        • Breast cancer<br>
+        • Endometrial cancer<br>
+        • Thyroid cancer (follicular & papillary variants)<br>
+        • Prostate cancer<br>
+        • Glioblastoma<br>
+        • Melanoma<br>
+        • Renal cell carcinoma<br>
+        • Colorectal cancer<br>
+        • Lung cancer<br>
+    </p>
+
+    <h3>🔬 Mutation Types</h3>
+    <p><strong>Common PTEN Mutations:</strong><br>
+        • Missense mutations<br>
+        • Nonsense mutations (premature stop codon)<br>
+        • Frameshift mutations<br>
+        • Large deletions on chromosome 10q<br>
+        • Promoter methylation (epigenetic inactivation)<br>
+        • Loss of heterozygosity (LOH) in cancers
+    </p>
+
+    <p><strong>Mutation Impact:</strong><br>
+        • Hyperactivation of AKT and mTOR pathway<br>
+        • Uncontrolled cell survival & growth<br>
+        • Reduced apoptosis<br>
+        • Increased angiogenesis (blood vessel formation)<br>
+        • High tumor progression & metastasis rate<br>
+        • Enlarged growths (hamartomas) in PHTS
+    </p>
+
+    <h3>📌 Cellular Pathways Involving PTEN</h3>
+    <p><strong>Major Pathways:</strong><br>
+        • PI3K/AKT/mTOR Pathway (main)<br>
+        • Apoptosis Regulation Pathway<br>
+        • Cell Cycle Regulation Pathway<br>
+        • MAPK Pathway (indirect regulation)<br>
+        • Focal Adhesion and Cell Migration Pathway<br>
+        • DNA Damage Response Pathway<br>
+        • PTEN-FOXO tumor suppressor network
+    </p>
+
+    <h3>🧫 PTEN Activation Triggers & Regulation</h3>
+    <p><strong>PTEN is regulated by:</strong><br>
+        • Phosphorylation (modulates activity)<br>
+        • Oxidative stress<br>
+        • Protein-protein interactions (MAGI1, NHERF)<br>
+        • Nuclear–cytoplasmic transport<br>
+        • MicroRNAs that inhibit PTEN mRNA<br>
+        • Post-translational modifications (ubiquitination, acetylation)
+    </p>
+
+    <h3>🧪 Diagnostic Use</h3>
+    <p><strong>PTEN testing is used for:</strong><br>
+        • Diagnosing PTEN Hamartoma Tumor Syndrome<br>
+        • Predicting cancer aggressiveness<br>
+        • Identifying therapy-resistant tumors<br>
+        • Determining mTOR inhibitor suitability<br>
+        • Screening early breast/endometrial cancer risk
+    </p>
+
+    <h3>💊 Therapeutic Applications</h3>
+    <p><strong>Current & Experimental Therapies:</strong><br>
+        • mTOR inhibitors: Everolimus, Temsirolimus<br>
+        • PI3K inhibitors<br>
+        • AKT inhibitors<br>
+        • Hormone therapy for PTEN-negative breast cancers<br>
+        • Targeting microRNAs that suppress PTEN<br>
+        • Gene therapy approaches to restore PTEN<br>
+        • CRISPR attempts to reactivate the PTEN gene<br>
+        • PTEN-enhancing peptides (research stage)
+    </p>
+
+    <h3>🧬 Expression & Tissue Distribution</h3>
+    <p><strong>High Expression in:</strong> Brain, thyroid, breast tissue, endometrium</p>
+    <p><strong>Ubiquitous Expression:</strong> Found in almost all human cells</p>
+
+    <h3>📚 Research Links</h3>
+    <p><strong>NCBI Gene:</strong>
+       <a href="https://www.ncbi.nlm.nih.gov/gene/5728" target="_blank">PTEN – NCBI</a>
+    </p>
+    <p><strong>UniProt:</strong>
+       <a href="https://www.uniprot.org/uniprot/P60484" target="_blank">PTEN – UniProt</a>
+    </p>
+
+    <h3>📝 Summary</h3>
+    <p>
+        PTEN is one of the most important tumor suppressor genes that limits cell growth by inhibiting the 
+        PI3K/AKT/mTOR pathway. Loss of PTEN function leads to excessive cellular survival, uncontrolled division, 
+        and tumor formation. Germline PTEN mutations cause PTEN Hamartoma Tumor Syndrome, while somatic changes 
+        are frequently found in cancers such as breast, endometrial, prostate, and brain tumors. PTEN remains a 
+        major therapeutic target in precision oncology.
+    </p>
+    `;
+
+    const CDH1_DETAILS = `
+<h1>CDH1</h1>
+<hr/>
+<p><strong>Full Name:</strong> Cadherin-1 (E-cadherin)</p>
+<p><strong>Chromosome:</strong> 16q22.1</p>
+<p><strong>Function:</strong> Cell–cell adhesion, maintaining epithelial integrity</p>
+<p><strong>Disease Link:</strong> Hereditary diffuse gastric cancer, lobular breast cancer</p>
+<p><strong>Protein:</strong> E-cadherin</p>
+<p><strong>Gene Type:</strong> Tumor suppressor</p>
+<p><strong>Pathway:</strong> Cell adhesion pathway, Wnt/β-catenin signaling</p>
+<p><strong>Mutation Impact:</strong> Loss causes increased invasiveness, metastasis</p>
+<p><strong>Localization:</strong> Cell membrane</p>
+<p><strong>Organism:</strong> Human</p>
+<p><strong>Research Link:</strong> <a target="_blank" href="https://www.ncbi.nlm.nih.gov/gene/999">NCBI CDH1</a></p>
+<p><strong>External Resource:</strong> <a target="_blank" href="https://www.uniprot.org/uniprot/P12830">UniProt</a></p>
+<strong>Summary:</strong>
+<p>CDH1 encodes E-cadherin, a key adhesion molecule important for epithelial integrity. Mutations lead to cell detachment and tumor invasiveness, strongly associated with diffuse gastric cancer and lobular breast carcinoma.</p>
+
+`;
+
+const STK11_DETAILS = `
+<h1>STK11</h1>
+<hr/>
+<p><strong>Full Name:</strong> Serine/Threonine Kinase 11 (LKB1)</p>
+<p><strong>Chromosome:</strong> 19p13.3</p>
+<p><strong>Function:</strong> Cell metabolism, polarity, growth regulation</p>
+<p><strong>Disease Link:</strong> Peutz-Jeghers syndrome, breast cancer, lung cancer</p>
+<p><strong>Protein:</strong> LKB1</p>
+<p><strong>Gene Type:</strong> Tumor suppressor</p>
+<p><strong>Pathway:</strong> AMPK pathway, mTOR regulation</p>
+<p><strong>Mutation Impact:</strong> Loss causes metabolic dysregulation and abnormal proliferation</p>
+<p><strong>Localization:</strong> Nucleus & cytoplasm</p>
+<p><strong>Research Link:</strong> <a target="_blank" href="https://www.ncbi.nlm.nih.gov/gene/6794">NCBI STK11</a></p>
+<p><strong>External Resource:</strong> <a href="https://www.uniprot.org/uniprot/Q15831" target="_blank">UniProt</a></p>
+<strong>Summary:</strong>
+<p>STK11 is a kinase regulating energy metabolism and cell polarity. Germline mutations cause Peutz-Jeghers syndrome, while somatic mutations contribute to breast, lung, and pancreatic cancers.</p>
+`;
+
+const PALB2_DETAILS = `
+<h1>PALB2</h1>
+<hr/>
+<p><strong>Full Name:</strong> Partner and Localizer of BRCA2</p>
+<p><strong>Chromosome:</strong> 16p12.2</p>
+<p><strong>Function:</strong> DNA double-strand break repair</p>
+<p><strong>Disease Link:</strong> Breast cancer, pancreatic cancer</p>
+<p><strong>Protein:</strong> PALB2</p>
+<p><strong>Gene Type:</strong> Tumor suppressor</p>
+<p><strong>Pathway:</strong> Homologous recombination (HR) repair pathway</p>
+<p><strong>Mutation Impact:</strong> Loss causes defective BRCA2 localization and failed DNA repair</p>
+<p><strong>Localization:</strong> Nucleus</p>
+<p> <strong>Research Link:</strong> <a target="_blank" href="https://www.ncbi.nlm.nih.gov/gene/79728">NCBI PALB2</a></p>
+<p><strong>External Resource:</strong> <a href="https://www.uniprot.org/uniprot/Q86YC2" target="_blank">UniProt</a></p>
+<strong>Summary:</strong>
+<p>PALB2 is crucial for recruiting BRCA2 to damaged DNA. Mutations greatly increase breast cancer risk and impair homologous recombination repair.</p>
+`;
+
+const CHEK2_DETAILS = `
+<h1>CHEK2</h1>
+<hr/>
+<p><strong>Full Name:</strong> Checkpoint Kinase 2</p>
+<p><strong>Chromosome:</strong> 22q12.1</p>
+<p><strong>Function:</strong> DNA damage checkpoint control</p>
+<p><strong>Disease Link:</strong> Breast cancer, colorectal cancer</p>
+<p><strong>Protein:</strong> CHEK2</p>
+<p><strong>Gene Type:</strong> Tumor suppressor</p>
+<p><strong>Pathway:</strong> ATM-CHEK2-p53 pathway</p>
+<p><strong>Mutation Impact:</strong> Loss leads to uncontrolled cell cycle progression</p>
+<p><strong>Localization:</strong> Nucleus</p>
+<p><strong>Research Link:</strong> <a href="https://www.ncbi.nlm.nih.gov/gene/11200" target="_blank">NCBI CHEK2</a></p>
+<strong>Summary:</strong>
+<p>CHEK2 is activated by ATM in response to DNA damage. Mutations predispose to breast and other cancers, impairing checkpoint activation.</p>
+`;
+
+const ATM_DETAILS = `
+<h1>ATM</h1>
+<hr/>
+<p><strong>Full Name:</strong> Ataxia Telangiectasia Mutated</p>
+<p><strong>Chromosome:</strong> 11q22.3</p>
+<p><strong>Function:</strong> DNA damage response, double-strand break signaling</p>
+<p><strong>Disease Link:</strong> Breast cancer, Ataxia telangiectasia</p>
+<p><strong>Protein:</strong> ATM kinase</p>
+<p><strong>Gene Type:</strong> Tumor suppressor</p>
+<p><strong>Pathway:</strong> ATM–CHEK2–p53 pathway</p>
+<p><strong>Mutation Impact:</strong> Severe genomic instability</p>
+<p><strong>Localization:</strong> Nucleus</p>
+<p><strong>Research:</strong> <a href="https://www.ncbi.nlm.nih.gov/gene/472" target="_blank">NCBI ATM</a></p>
+<strong>Summary:</strong>
+<p>ATM detects DNA double-strand breaks and activates repair pathways. Mutations increase risk of breast cancer and cause AT syndrome when biallelic.</p>
+`;
+
+const NBN_DETAILS = `
+<h1>NBN (NBS1)</h1>
+<hr/>
+<p><strong>Full Name:</strong> Nibrin</p>
+<p><strong>Chromosome:</strong> 8q21</p>
+<p><strong>Function:</strong> Double-strand break repair, MRN complex component</p>
+<p><strong>Disease Link:</strong> Nijmegen Breakage Syndrome, breast cancer</p>
+<p><strong>Protein:</strong> Nibrin</p>
+<p><strong>Pathway:</strong> MRN complex (MRE11–RAD50–NBN)</p>
+<p><strong>Gene Type:</strong> DNA repair tumor suppressor</p>
+<p><strong>Mutation Impact:</strong> Chromosomal instability, cancer susceptibility</p>
+<p><strong>Localization:</strong> Nucleus</p>
+<p><strong>Research:</strong> <a href="https://www.ncbi.nlm.nih.gov/gene/4683">NCBI NBN</a></p>
+<strong>Summary:</strong>
+<p>NBN forms part of the MRN complex that senses DNA double-strand breaks. Mutations cause NBS and increase breast cancer risk.</p>
+`;
+
+
+    const data = {
+        "tp53": TP53_DETAILS,
+        "p53": TP53_DETAILS,
+        "tpf3": TP53_DETAILS,
+        "tumor protein p53": TP53_DETAILS,
+        "cancer gene": TP53_DETAILS,
+
+     "breast cancer 1": BREAST_CANCER_DETAILS,
+    "brca": BREAST_CANCER_DETAILS,
+    "brca1": BREAST_CANCER_DETAILS,
+    "mammary carcinoma": BREAST_CANCER_DETAILS,
+    "her2 positive": BREAST_CANCER_DETAILS,
+
+     "breast cancer 2": BREAST_CANCER_TYPE2_DETAILS,
+    "breast cancer type 2": BREAST_CANCER_TYPE2_DETAILS,
+    "stage 2 breast cancer": BREAST_CANCER_TYPE2_DETAILS,
+    "type 2 breast cancer": BREAST_CANCER_TYPE2_DETAILS,
+    "stage ii breast cancer": BREAST_CANCER_TYPE2_DETAILS,
+
+    "pten": PTEN_DETAILS,
+"pten gene": PTEN_DETAILS,
+"pten mutation": PTEN_DETAILS,
+"pten cancer": PTEN_DETAILS,
+
+       "cdh1": CDH1_DETAILS,
+    "e-cadherin": CDH1_DETAILS,
+    "cadherin 1": CDH1_DETAILS,
+    "hereditary diffuse gastric cancer gene": CDH1_DETAILS,
+    "lobular breast cancer gene": CDH1_DETAILS,
+
+     "stk11": STK11_DETAILS,
+    "lkb1": STK11_DETAILS,
+    "peutz jeghers gene": STK11_DETAILS,
+    "stk11 mutation": STK11_DETAILS,
+
+     "palb2": PALB2_DETAILS,
+    "palb2 gene": PALB2_DETAILS,
+    "palb2 mutation": PALB2_DETAILS,
+    "brca2 partner": PALB2_DETAILS,
+
+    /* CHEK2 */
+    "chek2": CHEK2_DETAILS,
+    "chek2 gene": CHEK2_DETAILS,
+    "chek2 mutation": CHEK2_DETAILS,
+    "checkpoint kinase 2": CHEK2_DETAILS,
+
+     "atm": ATM_DETAILS,
+    "atm gene": ATM_DETAILS,
+    "ataxia telangiectasia mutated": ATM_DETAILS,
+    "atm mutation": ATM_DETAILS,
+
+    /* NBN / NBS1 */
+    "nbn": NBN_DETAILS,
+    "nbs1": NBN_DETAILS,
+    "nijmegen breakage syndrome gene": NBN_DETAILS,
+    "mrn complex nbn": NBN_DETAILS
+    
+    };
+
+    if (data[diseaseName]) {
+        detailsBox.innerHTML = data[diseaseName];
+    } else {
+        detailsBox.innerHTML = `<p class="not-found">No detailed information found for "${diseaseName}".</p>`;
+    }
+
+</script>
+
+</body>
+</html>
